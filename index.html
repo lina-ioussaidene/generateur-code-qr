@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Generator | Créez votre QR Code</title>
+  <meta name="description" content="Créez gratuitement un QR code à partir de n'importe quelle URL et téléchargez-le en PNG ou SVG." />
+  <meta property="og:title" content="QR Code Generator | Créez votre QR Code" />
+  <meta property="og:description" content="Créez gratuitement un QR code à partir de n'importe quelle URL et téléchargez-le en PNG ou SVG." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <div class="halo halo-blue"></div>
+    <div class="halo halo-red"></div>
+  </div>
+
+  <div class="page">
+    <header class="header">
+      <h1 class="title">QR Code<br />Generator</h1>
+      <p class="subtitle">Créez un QR code à partir de n’importe quelle URL.</p>
+    </header>
+
+    <main class="card">
+      <form id="qrForm" novalidate>
+        <label for="urlInput" class="sr-only">Entrez ou collez votre URL</label>
+        <input
+          type="url"
+          id="urlInput"
+          name="url"
+          placeholder="https://example.com"
+          autocomplete="url"
+          inputmode="url"
+          autofocus
+        />
+        <button type="submit" id="generateBtn">Générer le QR Code</button>
+        <div id="errorMessage" class="error" role="alert" aria-live="polite"></div>
+      </form>
+
+      <section id="result" class="result" hidden aria-live="polite">
+        <div class="qr-card">
+          <canvas id="qrCanvas" aria-label="QR code généré"></canvas>
+        </div>
+        <p id="urlDisplay" class="url-display"></p>
+        <div class="actions">
+          <button type="button" id="downloadPngBtn" class="secondary">Télécharger PNG</button>
+          <button type="button" id="downloadSvgBtn" class="secondary">Télécharger SVG</button>
+          <button type="button" id="copyBtn" class="ghost">Copier l'URL</button>
+          <button type="button" id="resetBtn" class="ghost danger">Créer un nouveau QR Code</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>QR Code Generator</p>
+      <p>Simple • Rapide • Gratuit</p>
+      <p>© 2026 Graphic Land</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
